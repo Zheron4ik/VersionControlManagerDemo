@@ -12,21 +12,51 @@ public class Main {
         Path workFile = Path.of(System.getProperty("user.home"), "work", "report.txt");
         Path storeDir = Path.of(System.getProperty("user.home"), "work", ".vcs");
         Scanner scanner = new Scanner(System.in);
+        Repository repo;
         try {
-            Repository repo = new Repository(workFile, storeDir);
-            boolean running = true;
-            while (running) {
-                System.out.print("> ");
-                String line = scanner.nextLine().trim();
-                if (line.isEmpty()) {
-                    continue;
-                }
-                String[] parts = line.split("\\s+", 2);
-                String command = parts[0];
+            repo = new Repository(workFile, storeDir);
+        } catch (IOException e) {
+            System.out.println("Не открыть историю: " + e.getMessage());
+            return;
+        }
+        boolean running = true;
+        while (running) {
+            System.out.print("> ");
+            String line = scanner.nextLine().trim();
+            if (line.isEmpty()) {
+                continue;
+            }
+            String[] parts = line.split("\\s+", 2);
+            String command = parts[0];
+            String argument = parts.length > 1 ? parts[1] : "";
+            try {
                 switch (command) {
+                    case "init":
+                        repo.init();
+                        System.out.println("Хранилище готово: " + repo.getStoreDir());
+                        break;
+                    case "commit":
+                        try {
+                            Commit c = repo.commit(argument);
+                            System.out.println("Коммит " + c.getNumber() + ": " + c.getMessage());
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Ошибка: " + e.getMessage());
+                        }
+                        break;
                     case "log":
                         for (Commit c : repo.log()) {
                             System.out.println(c.getNumber() + " | " + c.getCreatedAt() + " | " + c.getMessage());
+                        }
+                        break;
+                    case "checkout":
+                        try {
+                            int n = Integer.parseInt(argument);
+                            repo.checkout(n);
+                            System.out.println("Восстановлена версия " + n);
+                        } catch (NumberFormatException e) {
+                            System.out.println("Номер версии должен быть числом: " + argument);
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Ошибка: " + e.getMessage());
                         }
                         break;
                     case "help":
@@ -38,9 +68,9 @@ public class Main {
                     default:
                         System.out.println("Неизвестная команда: " + command);
                 }
+            } catch (IOException e) {
+                System.out.println("Ошибка диска: " + e.getMessage());
             }
-        } catch (IOException e) {
-            System.out.println("Ошибка диска: " + e.getMessage());
         }
         System.out.println("Пока.");
     }
