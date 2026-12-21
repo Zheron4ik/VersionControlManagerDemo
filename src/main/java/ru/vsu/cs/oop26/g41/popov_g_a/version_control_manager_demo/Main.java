@@ -33,7 +33,7 @@ public class Main {
                 switch (command) {
                     case "init":
                         repo.init();
-                        System.out.println("Хранилище готово: " + repo.getStoreDir());
+                        System.out.println("Хранилищофке готово: " + repo.getStoreDir());
                         break;
                     case "commit":
                         try {
@@ -60,16 +60,25 @@ public class Main {
                         }
                         break;
                     case "help":
-                        System.out.println("init | commit <msg> | log | checkout <n> | exit");
+                        System.out.println("init                 — создать хранилище");
+                        System.out.println("commit <сообщение>   — сохранить снимок файла");
+                        System.out.println("log                  — история коммитов");
+                        System.out.println("checkout <номер>     — восстановить версию");
+                        System.out.println("exit                 — выход");
                         break;
                     case "exit":
                         running = false;
                         break;
                     default:
-                        System.out.println("Неизвестная команда: " + command);
+                        System.out.println("Неизвестная команда: " + command + ". Введите help.");
                 }
+
             } catch (IOException e) {
+
                 System.out.println("Ошибка диска: " + e.getMessage());
+            } catch (IllegalStateException e) {
+                System.out.println("История повреждена: " + e.getMessage());
+                return;
             }
         }
         System.out.println("Пока.");
