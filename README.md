@@ -11,6 +11,10 @@ ru.vsu.cs.oop26.g41.popov_g_a.version_control_manager:VersionControlManager:1.0-
 ## Сборка и запуск
     mvn clean package
     java -jar target/VersionControlManagerDemo-1.0-SNAPSHOT.jar
+## Запуск и ввод путей
+При старте программа запрашивает два пути:
+1. **Путь к рабочему файлу** (должен существовать, например `report.txt` или `/home/user/work/report.txt`).
+2. **Путь к хранилищу** (создаётся командой `init`, например `.vcs`).
 
 ## Команды
 init | commit <сообщение> | log | checkout <номер> | help | exit
@@ -18,9 +22,3 @@ init | commit <сообщение> | log | checkout <номер> | help | exit
 ## Хранение
 ~/work/report.txt — рабочий файл; ~/work/.vcs/ — снимки и history.txt.
 
-## Архитектура
-Библиотека сигналит исключениями и возвращает данные; demo владеет
-вводом/выводом и политикой обработки ошибок. Fat jar собирается shade-плагином.
-
-## Ограничения
-См. README библиотеки; версия зависимости должна совпадать с установленной.

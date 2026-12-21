@@ -4,14 +4,34 @@ import ru.vsu.cs.oop26.g41.popov_g_a.version_control_manager.Commit;
 import ru.vsu.cs.oop26.g41.popov_g_a.version_control_manager.Repository;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Path workFile = Path.of(System.getProperty("user.home"), "work", "report.txt");
-        Path storeDir = Path.of(System.getProperty("user.home"), "work", ".vcs");
         Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Путь к рабочему файлу: ");
+        String workPath = scanner.nextLine().trim();
+        if (workPath.isEmpty()) {
+            System.out.println("Путь к файлу не может быть пустым");
+            return;
+        }
+        Path workFile = Path.of(workPath);
+        if (!Files.exists(workFile)) {
+            System.out.println("Файл не найден: " + workFile);
+            return;
+        }
+
+        System.out.print("Путь к хранилищу (например, .vcs): ");
+        String storePath = scanner.nextLine().trim();
+        if (storePath.isEmpty()) {
+            System.out.println("Путь к хранилищу не может быть пустым");
+            return;
+        }
+        Path storeDir = Path.of(storePath);
+
         Repository repo;
         try {
             repo = new Repository(workFile, storeDir);
@@ -19,6 +39,7 @@ public class Main {
             System.out.println("Не открыть историю: " + e.getMessage());
             return;
         }
+
         boolean running = true;
         while (running) {
             System.out.print("> ");
@@ -60,11 +81,7 @@ public class Main {
                         }
                         break;
                     case "help":
-                        System.out.println("init                 — создать хранилище");
-                        System.out.println("commit <сообщение>   — сохранить снимок файла");
-                        System.out.println("log                  — история коммитов");
-                        System.out.println("checkout <номер>     — восстановить версию");
-                        System.out.println("exit                 — выход");
+                        System.out.println("init | commit <msg> | log | checkout <n> | exit");
                         break;
                     case "exit":
                         running = false;
@@ -72,13 +89,8 @@ public class Main {
                     default:
                         System.out.println("Неизвестная команда: " + command + ". Введите help.");
                 }
-
             } catch (IOException e) {
-
                 System.out.println("Ошибка диска: " + e.getMessage());
-            } catch (IllegalStateException e) {
-                System.out.println("История повреждена: " + e.getMessage());
-                return;
             }
         }
         System.out.println("Пока.");
