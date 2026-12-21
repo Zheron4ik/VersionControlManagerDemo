@@ -33,7 +33,7 @@ public class Main {
                 switch (command) {
                     case "init":
                         repo.init();
-                        System.out.println("Хранилищофке готово: " + repo.getStoreDir());
+                        System.out.println("Хранилище готово: " + repo.getStoreDir());
                         break;
                     case "commit":
                         try {
