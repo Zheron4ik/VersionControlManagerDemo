@@ -82,6 +82,11 @@ public class Main {
                         break;
                     case "help":
                         System.out.println("init | commit <msg> | log | checkout <n> | exit");
+                        System.out.println("init                 — создать хранилище");
+                        System.out.println("commit <сообщение>   — сохранить снимок файла");
+                        System.out.println("log                  — история коммитов");
+                        System.out.println("checkout <номер>     — восстановить версию");
+                        System.out.println("exit                 — выход");
                         break;
                     case "exit":
                         running = false;
